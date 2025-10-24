@@ -1,0 +1,42 @@
+import numpy as np 
+import matplotlib.pyplot as plt 
+class DiceRollingSimulator: 
+    def __init__(self, num_dice=1, num_sides=6): 
+        """ 
+        Initialize the simulator. 
+        Args: 
+        - num_dice (int): Number of dice to roll. 
+        - num_sides (int): Number of sides on each die. 
+        """ 
+        self.num_dice = num_dice 
+        self.num_sides = num_sides 
+    def roll_dice(self, num_rolls): 
+        """ 
+        Roll the dice and return the results. 
+        Args: 
+        - num_rolls (int): Number of rolls to simulate. 
+        Returns: 
+        - results (numpy.ndarray): Array of integers representing the results of each die roll. 
+        """ 
+        results = np.random.randint(1, self.num_sides + 1, size=(num_rolls, self.num_dice)) 
+        return results 
+    def plot_results(self, results): 
+        """ 
+        Plot a histogram of the results. 
+        Args: 
+        - results (numpy.ndarray): Array of integers representing the results of each die roll. 
+        "" 
+        if self.num_dice > 1: 
+            results = np.sum(results, axis=1) 
+        plt.hist(results, bins=range(1, self.num_dice * self.num_sides + 2), align='left', rwidth=0.8) 
+        plt.xlabel('Outcome') 
+        plt.ylabel('Frequency') 
+        plt.title('Dice Rolling Simulator Results') 
+        plt.show() 
+def main(): 
+    simulator = DiceRollingSimulator(num_dice=1, num_sides=6) 
+    num_rolls = 1000 
+    results = simulator.roll_dice(num_rolls) 
+    simulator.plot_results(results) 
+if __name__ == "__main__": 
+    main()
